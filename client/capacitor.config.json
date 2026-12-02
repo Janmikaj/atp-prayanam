@@ -1,0 +1,9 @@
+{
+  "appId": "com.atpprayanam.app",
+  "appName": "ATP Prayanam",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

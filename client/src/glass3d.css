@@ -1,0 +1,310 @@
+/* 1. Transparent Page Shells so the Fixed 3D Daylight Mountain Canvas Shows Everywhere */
+html,
+body,
+#root,
+.app-container,
+.main-content,
+.rb-results-container,
+.rb-home-container {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 2. Frosted Glass Top Navbar */
+header,
+nav,
+.navbar,
+.rb-navbar {
+  background: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(12px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+}
+
+header a,
+nav a,
+header span,
+nav span {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* 3. Crystal Clear Hero Overlay */
+.rb-hero-wrapper,
+.glass-hero-transparent {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  ) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.rb-hero-title {
+  color: #09111e !important;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.95) !important;
+}
+
+.rb-hero-subtitle {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.95) !important;
+}
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: #0369a1;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* 4. Translucent Glass Search Capsule */
+.rb-search-capsule,
+.rb-search-capsule.glass-panel,
+.glass-panel {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  color: #09111e !important;
+}
+
+.rb-search-segment {
+  background: transparent !important;
+}
+
+.rb-segment-input {
+  color: #09111e !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+
+.rb-segment-label,
+.rb-segment-icon {
+  color: #0369a1 !important;
+  font-weight: 800 !important;
+}
+
+.rb-popular-routes span {
+  color: #09111e !important;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
+}
+
+.rb-route-chip {
+  background: rgba(255, 255, 255, 0.58) !important;
+  color: #0369a1 !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.rb-route-chip:hover {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+/* 5. Section Headings Above Cards */
+.rb-results-container h2 {
+  color: #09111e !important;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.95) !important;
+}
+
+.rb-results-container > div > div > p {
+  color: #0f172a !important;
+  font-weight: 700;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+}
+
+/* 6. Translucent 3D Glass Ride Cards with High-Contrast Readable Text */
+.rb-bus-card,
+.rb-bus-card.glass-ride-card {
+  background: rgba(255, 255, 255, 0.46) !important;
+  backdrop-filter: blur(12px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  color: #09111e !important;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rb-bus-card:hover {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 20px 44px rgba(2, 132, 199, 0.2) !important;
+}
+
+/* Primary Bold Headings inside Ride Card */
+.rb-operator-name,
+.rb-departure-time,
+.rb-station-name {
+  color: #09111e !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
+}
+
+/* Force ALL Secondary / Muted Text (License Plate, Via Route, Comments, Dates) to Dark Charcoal */
+.rb-bus-card span,
+.rb-bus-card div,
+.rb-bus-card em,
+.rb-bus-type,
+.rb-station-sub,
+.rb-duration-text,
+.rb-seats-left {
+  color: #0f172a !important;
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+}
+
+/* Keep Rating Badge & Book Button Text Pure White */
+.rb-rating-pill,
+.rb-rating-pill *,
+.rb-book-btn,
+.rb-book-btn *,
+.rb-search-btn,
+.rb-search-btn * {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+.rb-price-amount {
+  color: #0369a1 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95) !important;
+}
+
+.rb-price-original {
+  color: #334155 !important;
+}
+
+/* Bottom Amenities & Driver Comment Strip */
+.rb-amenities-bar {
+  background: rgba(255, 255, 255, 0.34) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+.rb-amenity-chip {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #09111e !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  text-shadow: none !important;
+}
+
+/* 7. Seat Drawer & Summary Inside Glass Card */
+.rb-seat-picker-drawer {
+  background: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(14px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.7) !important;
+  color: #09111e !important;
+}
+
+.rb-seat-picker-drawer h4,
+.rb-seat-picker-drawer p,
+.rb-seat-picker-drawer span {
+  color: #09111e !important;
+}
+
+.glass-booking-summary {
+  background: rgba(255, 255, 255, 0.78);
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* 8. Filter Pills & Sort Dropdown */
+.glass-pill-btn {
+  background: rgba(255, 255, 255, 0.62);
+  color: #09111e;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.glass-pill-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.glass-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.62);
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.glass-select-wrap span,
+.glass-select-wrap select {
+  color: #09111e !important;
+}
+
+/* 9. High-Contrast Frosted Glass Footer */
+footer,
+.rb-footer {
+  background: rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter: blur(14px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.78) !important;
+  color: #09111e !important;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer strong,
+.rb-footer h1,
+.rb-footer h2,
+.rb-footer h3,
+.rb-footer h4 {
+  color: #09111e !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9) !important;
+}
+
+footer p,
+footer a,
+footer li,
+footer span,
+footer div,
+.rb-footer p,
+.rb-footer a,
+.rb-footer li,
+.rb-footer span,
+.rb-footer div {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85) !important;
+}
+
+footer a:hover,
+.rb-footer a:hover {
+  color: #0284c7 !important;
+}
+
+footer hr,
+.rb-footer hr {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}

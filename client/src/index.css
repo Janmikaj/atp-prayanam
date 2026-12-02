@@ -1,0 +1,1089 @@
+/* ==========================================================================
+   ATP Prayanam - Royal Sapphire & Electric Cyan Enterprise Design System
+   With Rich Fluid Animations & Micro-Interactions
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap');
+
+:root {
+  /* Royal Sapphire & Electric Cyan Theme Palette */
+  --rb-sapphire: #1d4ed8;       /* Primary Sapphire Blue */
+  --rb-sapphire-hover: #1e40af; /* Darker Sapphire on Hover */
+  --rb-sapphire-light: #eff6ff; /* Soft Sapphire Tint */
+  --rb-sapphire-border: #bfdbfe;/* Subtle Border */
+  --rb-sapphire-glow: rgba(29, 78, 216, 0.28);
+  
+  --rb-cyan: #06b6d4;           /* Electric Cyan Accent */
+  --rb-cyan-dark: #0891b2;
+  --rb-cyan-light: #ecfeff;
+  --rb-cyan-glow: rgba(6, 182, 212, 0.35);
+
+  --rb-blue: #1d4ed8;
+  --rb-blue-hover: #1e40af;
+  --rb-blue-light: #eff6ff;
+  --rb-blue-border: #bfdbfe;
+  --rb-blue-glow: rgba(29, 78, 216, 0.25);
+  
+  --rb-navy: #0f172a;           /* Deep Slate Navy */
+  --rb-charcoal: #1e293b;       /* Dark Text */
+  --rb-dark-text: #334155;      /* Body Text */
+  --rb-muted: #64748b;          /* Secondary Muted Text */
+  --rb-light-gray: #f8fafc;     /* App Background */
+  --rb-border: #e2e8f0;         /* Card Border */
+  --rb-border-light: #f1f5f9;
+  
+  --rb-green: #10b981;          /* Success & Rating Emerald */
+  --rb-green-dark: #047857;
+  --rb-green-light: #ecfdf5;
+  
+  --rb-amber: #f59e0b;          /* Star Rating Gold */
+
+  /* Shadows & Elevation */
+  --rb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --rb-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --rb-shadow-lg: 0 14px 34px -5px rgba(15, 23, 42, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --rb-shadow-search: 0 16px 42px -4px rgba(15, 23, 42, 0.28);
+
+  /* Radius */
+  --rb-radius-sm: 8px;
+  --rb-radius-md: 14px;
+  --rb-radius-lg: 20px;
+  --rb-radius-pill: 9999px;
+
+  /* Typography */
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==========================================================================
+   Base Reset & Global Styles
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--rb-light-gray);
+  color: var(--rb-dark-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--rb-navy);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Keyframe Animation Library
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(22px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideDownFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(-16px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes scaleInPop {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.92); 
+  }
+  70% {
+    transform: scale(1.02);
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% { 
+    transform: translateY(0); 
+  }
+  50% { 
+    transform: translateY(-6px); 
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); 
+  }
+  50% { 
+    box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); 
+  }
+}
+
+@keyframes routePulse {
+  0% { 
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.6); 
+  }
+  70% { 
+    transform: scale(1.2);
+    box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); 
+  }
+  100% { 
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); 
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmerEffect {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ==========================================================================
+   Header / Navigation Bar
+   ========================================================================== */
+
+.rb-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  height: 74px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.05);
+  border-bottom: 1px solid var(--rb-border);
+  animation: slideDownFade 0.4s ease-out;
+}
+
+.rb-nav-container {
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rb-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rb-logo:hover {
+  transform: scale(1.03);
+}
+
+.rb-logo-badge {
+  background: linear-gradient(135deg, #1d4ed8 0%, #06b6d4 100%);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 14px var(--rb-sapphire-glow);
+  animation: floatSubtle 4s ease-in-out infinite;
+}
+
+.rb-logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--rb-navy);
+}
+
+.rb-logo-text span {
+  background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rb-nav-items {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  height: 100%;
+}
+
+.rb-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--rb-dark-text);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--rb-radius-sm);
+  transition: all 0.25s ease;
+  height: 100%;
+  position: relative;
+}
+
+.rb-nav-link:hover {
+  color: var(--rb-sapphire);
+  transform: translateY(-1px);
+}
+
+.rb-nav-link.active {
+  color: var(--rb-sapphire);
+}
+
+.rb-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1d4ed8, #06b6d4);
+  border-radius: 3px 3px 0 0;
+  animation: scaleInPop 0.25s ease-out;
+}
+
+/* ==========================================================================
+   Royal Sapphire Hero & Search Capsule with Roadside Trees Landscape
+   ========================================================================== */
+
+.rb-hero-wrapper {
+  position: relative;
+  background: linear-gradient(135deg, #070c18 0%, #0b234d 40%, #1d4ed8 85%, #0ea5e9 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+  padding: 3.75rem 1.5rem 5.5rem;
+  overflow: hidden;
+  color: white;
+}
+
+.rb-hero-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -15%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatSubtle 6s ease-in-out infinite;
+}
+
+/* Scenic Trees & Highway Background Layer */
+.hero-landscape-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 220px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+@keyframes treeSwayKeyframe {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.5deg) skewX(1deg); }
+}
+
+@keyframes swaySlowKeyframe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes highwayFlowKeyframe {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -52; }
+}
+
+.sway-trees g {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeSwayKeyframe 5s ease-in-out infinite;
+}
+.sway-trees g:nth-child(2) { animation-delay: -1.2s; animation-duration: 6s; }
+.sway-trees g:nth-child(3) { animation-delay: -2.4s; animation-duration: 4.5s; }
+.sway-trees g:nth-child(4) { animation-delay: -0.8s; animation-duration: 5.5s; }
+.sway-trees g:nth-child(5) { animation-delay: -3.1s; animation-duration: 6.2s; }
+.sway-trees g:nth-child(6) { animation-delay: -1.8s; animation-duration: 4.8s; }
+
+.sway-slow {
+  animation: swaySlowKeyframe 7s ease-in-out infinite;
+}
+
+.highway-dash-glow {
+  animation: highwayFlowKeyframe 1.2s linear infinite;
+}
+
+/* Highway Cars Driving Across Animations */
+@keyframes driveCar1 {
+  0% {
+    transform: translateX(-160px);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(1520px);
+    opacity: 0;
+  }
+}
+
+@keyframes driveCar2 {
+  0% {
+    transform: translateX(-140px);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(1500px);
+    opacity: 0;
+  }
+}
+
+@keyframes driveCar3 {
+  0% {
+    transform: translateX(-120px);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(1480px);
+    opacity: 0;
+  }
+}
+
+.highway-car.car-1 {
+  animation: driveCar1 13s linear infinite;
+}
+
+.highway-car.car-2 {
+  animation: driveCar2 10s linear infinite 5s;
+}
+
+.highway-car.car-3 {
+  animation: driveCar3 17s linear infinite 2s;
+}
+
+.rb-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  text-align: center;
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rb-hero-title {
+  font-size: 2.65rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.rb-hero-subtitle {
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+  max-width: 680px;
+  margin: 0 auto 2.25rem;
+  line-height: 1.6;
+}
+
+/* Unified Horizontal Search Capsule */
+.rb-search-capsule {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: var(--rb-shadow-search);
+  display: flex;
+  align-items: stretch;
+  max-width: 1120px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  animation: scaleInPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.rb-search-capsule:focus-within {
+  border-color: var(--rb-cyan);
+  box-shadow: 0 18px 48px rgba(6, 182, 212, 0.35);
+}
+
+.rb-search-segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 1.15rem 1.4rem;
+  position: relative;
+  background: white;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.rb-search-segment:first-child {
+  border-radius: 20px 0 0 20px;
+}
+
+.rb-search-segment:hover {
+  background: #f8fafc;
+}
+
+.rb-search-divider {
+  width: 1px;
+  background: #e2e8f0;
+  height: 55%;
+  align-self: center;
+}
+
+.rb-segment-icon {
+  font-size: 1.4rem;
+  color: var(--rb-sapphire);
+  margin-right: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rb-search-segment:hover .rb-segment-icon {
+  transform: scale(1.18);
+  color: var(--rb-cyan-dark);
+}
+
+.rb-segment-body {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex: 1;
+}
+
+.rb-segment-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--rb-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.rb-segment-input {
+  font-family: var(--font-main);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--rb-navy);
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  padding: 0;
+}
+
+.rb-segment-input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ⇄ City Swap Button */
+.rb-swap-btn {
+  position: absolute;
+  right: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--rb-sapphire-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--rb-sapphire);
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rb-swap-btn:hover {
+  background: var(--rb-sapphire);
+  color: white;
+  border-color: var(--rb-sapphire);
+  transform: translateY(-50%) rotate(180deg) scale(1.12);
+  box-shadow: 0 4px 16px var(--rb-sapphire-glow);
+}
+
+.rb-swap-btn:active {
+  transform: translateY(-50%) rotate(360deg) scale(0.95);
+}
+
+/* Search Button */
+.rb-search-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  color: white;
+  border: none;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 1.25rem 2.6rem;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  letter-spacing: 0.02em;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+  box-shadow: 0 4px 14px var(--rb-sapphire-glow);
+}
+
+.rb-search-btn:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.45);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.rb-search-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Popular Route Pills */
+.rb-popular-routes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.85rem;
+}
+
+.rb-route-chip {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--rb-radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rb-route-chip:hover {
+  background: white;
+  color: var(--rb-sapphire);
+  border-color: white;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   Express Ride Card & Listings with Staggered Entrance
+   ========================================================================== */
+
+.rb-results-container {
+  max-width: 1240px;
+  margin: 2.75rem auto 4rem;
+  padding: 0 1.5rem;
+}
+
+.rb-bus-card {
+  background: #ffffff;
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--rb-border);
+  box-shadow: var(--rb-shadow-sm);
+  margin-bottom: 1.35rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  animation: slideUpFade 0.45s ease-out both;
+}
+
+.rb-bus-card:hover {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+  border-color: #93c5fd;
+  transform: translateY(-3px);
+}
+
+.rb-bus-main {
+  padding: 1.6rem;
+  display: grid;
+  grid-template-columns: 2fr 3fr 1.5fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Operator Info */
+.rb-operator-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--rb-navy);
+  margin-bottom: 0.25rem;
+}
+
+.rb-bus-type {
+  font-size: 0.86rem;
+  color: var(--rb-muted);
+  margin-bottom: 0.5rem;
+}
+
+.rb-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--rb-green);
+  color: white;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: transform 0.2s ease;
+}
+
+.rb-rating-pill:hover {
+  transform: scale(1.05);
+}
+
+/* Route Timeline */
+.rb-timeline-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.rb-time-block {
+  text-align: left;
+}
+
+.rb-time-block.right {
+  text-align: right;
+}
+
+.rb-departure-time {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--rb-navy);
+}
+
+.rb-station-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--rb-dark-text);
+}
+
+.rb-station-sub {
+  font-size: 0.78rem;
+  color: var(--rb-muted);
+}
+
+.rb-duration-line {
+  flex: 1;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rb-duration-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rb-muted);
+  margin-bottom: 0.25rem;
+}
+
+.rb-line-graphic {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #1d4ed8, #06b6d4, #1d4ed8);
+  background-size: 200% 100%;
+  animation: gradientShift 4s ease infinite;
+  position: relative;
+  border-radius: 2px;
+}
+
+.rb-line-graphic::before, .rb-line-graphic::after {
+  content: '';
+  position: absolute;
+  top: -3.5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rb-sapphire);
+}
+
+.rb-line-graphic::before { 
+  left: 0; 
+  animation: routePulse 2s ease-in-out infinite;
+}
+
+.rb-line-graphic::after { 
+  right: 0; 
+  background: var(--rb-cyan); 
+  animation: routePulse 2s ease-in-out infinite 1s;
+}
+
+/* Price & Booking Column */
+.rb-price-col {
+  text-align: right;
+  border-left: 1px dashed #e2e8f0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.rb-price-original {
+  font-size: 0.85rem;
+  color: var(--rb-muted);
+  text-decoration: line-through;
+}
+
+.rb-price-amount {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--rb-navy);
+  line-height: 1.1;
+}
+
+.rb-seats-left {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rb-green-dark);
+  margin: 0.35rem 0 0.65rem;
+}
+
+.rb-book-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  color: white;
+  border: none;
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.68rem 1.4rem;
+  border-radius: var(--rb-radius-sm);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 12px var(--rb-sapphire-glow);
+}
+
+.rb-book-btn:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
+}
+
+.rb-book-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Bottom Amenities Strip */
+.rb-amenities-bar {
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  padding: 0.65rem 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--rb-muted);
+}
+
+.rb-amenity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.rb-amenity-chip:hover {
+  border-color: #93c5fd;
+  color: var(--rb-sapphire);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Seat Picker Drawer & Interactive RHD Layout
+   ========================================================================== */
+
+.rb-seat-picker-drawer {
+  background: #f8fafc;
+  border-top: 2px dashed #e2e8f0;
+  padding: 1.75rem;
+  animation: slideDownFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rb-seat-grid-container {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.rb-seat-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rb-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rb-legend-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.rb-legend-box:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Modals & Toasts
+   ========================================================================== */
+
+.rb-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.rb-modal-box {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  box-shadow: var(--rb-shadow-lg);
+  animation: scaleInPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rb-modal-header {
+  background: linear-gradient(135deg, #1d4ed8, #0284c7);
+  color: white;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  background: white;
+  border-left: 5px solid var(--rb-sapphire);
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  box-shadow: var(--rb-shadow-lg);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--rb-charcoal);
+  animation: slideUpFade 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast-success { border-left-color: var(--rb-green); }
+.toast-error { border-left-color: #ef4444; }
+
+/* ==========================================================================
+   Mobile Bottom Navigation & Responsive
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+  height: 64px;
+  z-index: 1000;
+  padding: 0 0.5rem;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  justify-content: space-around;
+  align-items: center;
+  animation: slideUpFade 0.4s ease-out;
+}
+
+.mobile-nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 0.2rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex: 1;
+}
+
+.mobile-nav-icon {
+  font-size: 1.25rem;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mobile-nav-tab.active {
+  color: var(--rb-sapphire);
+}
+
+.mobile-nav-tab.active .mobile-nav-icon {
+  transform: scale(1.22) translateY(-2px);
+  color: var(--rb-sapphire);
+}
+
+@media (max-width: 900px) {
+  .rb-search-capsule {
+    flex-direction: column;
+    border-radius: 20px;
+  }
+  .rb-search-segment:first-child {
+    border-radius: 20px 20px 0 0;
+  }
+  .rb-search-divider {
+    width: 100%;
+    height: 1px;
+  }
+  .rb-search-btn {
+    border-radius: 0 0 20px 20px;
+    width: 100%;
+  }
+  .rb-swap-btn {
+    right: 1.25rem;
+    top: auto;
+    bottom: -19px;
+    transform: none;
+  }
+  .rb-bus-main {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .rb-price-col {
+    border-left: none;
+    border-top: 1px dashed #e2e8f0;
+    padding-left: 0;
+    padding-top: 1rem;
+    align-items: stretch;
+    text-align: left;
+  }
+  .rb-seat-grid-container {
+    flex-direction: column;
+  }
+  .rb-nav-items {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex;
+  }
+  body {
+    padding-bottom: 74px;
+  }
+}
